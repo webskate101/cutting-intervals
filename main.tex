@@ -21,6 +21,7 @@
 \newcommand{\J}{\mathcal{J}}
 \newcommand{\NN}{\mathbb{N}}
 \newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
 
 \title{Cutting Intervals in Partially Ordered Sets}
 \author{John Lindsay Orr \and Claude}
@@ -1017,6 +1018,183 @@ argument of Theorem~\ref{thm:bounded-splitting-three} with these two sets in pla
 one gives a $4$-cut version of that theorem. If $\I$ is $4$-uncuttable and
 $X\setminus(D_\I\cup U_\I)$ has such a pair of decreasing sets, then some member of
 $\I$ is contained in $D_\I$ or in $U_\I$. The examples above all have such a pair.
+
+
+\section{Some Three-Dimensional Ideas}
+
+\subsection{Ideation}
+
+% Claude, read the ideas outlines in this section and tell me first if you understand what they
+% are proposing. Can you develop these ideas?
+
+After the results of the last section I'm more convinced than ever that the number of cuts
+we need for our conjectures grows with the dimension.
+
+Let's get some ideas from a very simple 3-dimensional case. We work in $\RR^3$ to smooth things
+out and consider two planes: $P_0$ given by $x+y+z=0$ and $P_1$ given by $x+y+z=1$. I want
+to consider bounded splitting in the region $\Delta$ between these two planes.
+
+Observe that for $p=(x,y,z)$ in $P_1$, $L(p)\cap P_0$ is an equilateral triangle in $P_0$.
+We can easily choose a lattice of points in $P_1$ so that the corresponding triangles on
+$P_0$ touch only in their vertices. This gives a tessellation of $P_0$ by triangles but of
+course it doesn't cover $P_0$ because each group of three triangles coming from $L(p)\cap P_0$
+sets surround an inverted equilateral triangle which is not covered. However, by choosing a few more
+similar tessellations shifted around a bit we can completely cover $P_0$ (I think the original
+plus four more would do it). Now comes the important part: each of these tessellations
+individually has the right property for the downward-facing part of bounded splitting and
+taken together all these five or so collections of $L(p)$ sets would not only cover $P_0$
+but would cover $\Delta$ up to a non-zero depth (i.e. everything between $P_0$ and some
+$P_r$ defined by $x+y+z=r$ ($0<r<1$)). So by repeating this argument now between $P_r$ and
+$P_1$ we would eventually fill $\Delta$. We'd also need to do the same with upward facing sets
+too but with a finite number of tessellating sets we'd get the desired bounded splitting property.
+
+I know this is rather vague but I'm confident that if we did the work to calculate the details
+it will work - at least for parallel planes in 3 dimensions like this.
+
+\subsection{Formalisation}
+
+The ideas above lead to splittings that use several nested decreasing sets instead of
+one.
+
+\begin{definition}\label{def:bounded-k-splitting}
+  Let $P$ be a finite partially ordered set and $k\ge 1$. A \emph{bounded
+  $k$-splitting} of $P$ is a chain $L_1\subseteq L_2\subseteq\cdots\subseteq L_k$ of
+  decreasing subsets of $P$ such that every connected component of each of the
+  \emph{layers}
+  \[
+    L_1,\quad L_2\setminus L_1,\quad\ldots,\quad L_k\setminus L_{k-1},\quad P\setminus L_k
+  \]
+  has an upper bound or a lower bound in $P$.
+\end{definition}
+
+A bounded $1$-splitting is the same as a bounded splitting
+(Definition~\ref{def:bounded-splitting}). Each of the counterexamples in
+Section~\ref{sec:counterexamples} has a bounded $2$-splitting.
+
+\begin{theorem}\label{thm:bounded-k-splitting}
+  Let $k\ge1$ and let $\I$ be a $(k+2)$-uncuttable collection of connected intervals in
+  a finite partially ordered set $X$. Put $\Delta=X\setminus(D_\I\cup U_\I)$. If $\Delta$
+  has a bounded $k$-splitting, then some member of $\I$ is contained in $D_\I$ or in
+  $U_\I$.
+\end{theorem}
+
+\begin{proof}
+  Suppose that no member of $\I$ is contained in $D_\I$ or in $U_\I$. As in the proof of
+  Theorem~\ref{thm:bounded-splitting-three}, $D_\I\cap U_\I=\emptyset$. Every member
+  meeting $D_\I$ is cut by $D_\I$, every member meeting $U_\I$ is cut by
+  $X\setminus U_\I$, and every other member is contained in $\Delta$.
+
+  Let $L_1\subseteq\cdots\subseteq L_k$ be a bounded $k$-splitting of $\Delta$. The sets
+  $L(L_i)$ are decreasing in $X$, with $L(L_i)\cap\Delta=L_i$. Since $\I$ is
+  $(k+2)$-uncuttable, some member $J$ is cut by none of the $k+2$ decreasing sets
+  $D_\I$, $X\setminus U_\I$, $L(L_1),\ldots,L(L_k)$. Then $J\subseteq\Delta$, and for
+  each $i$ either $J\subseteq L_i$ or $J\cap L_i=\emptyset$. Because the $L_i$ are
+  nested, $J$ lies in a single layer. Being connected, $J$ lies in a single component
+  $C$ of that layer, and $C$ has an upper or a lower bound $r\in\Delta$. If
+  $J\subseteq L(r)$ then $r\in U_\I$, and if $J\subseteq U(r)$ then $r\in D_\I$. Both
+  contradict $r\in\Delta$.
+\end{proof}
+
+The next lemma turns a covering of the kind described above into a bounded
+$k$-splitting. Within a partially ordered set $P$ we write $L(p)$ and $U(p)$ for the
+sets of elements of $P$ below and above $p$. When $P=\Delta\subseteq X$ these are the
+sets $L(p)\cap\Delta$ and $U(p)\cap\Delta$ of the previous subsection.
+
+\begin{lemma}\label{lem:disjoint-principal-incomparable}
+  If $p_1,\ldots,p_m\in P$ and the sets $L(p_1),\ldots,L(p_m)$ are pairwise disjoint,
+  then they are pairwise incomparable. The same holds for $U(q_1),\ldots,U(q_m)$.
+\end{lemma}
+
+\begin{proof}
+  Suppose $x\in L(p_i)$, $y\in L(p_j)$ and $x\le y$. Then $x\le y\le p_j$, so
+  $x\in L(p_i)\cap L(p_j)$, and hence $i=j$. The other case is dual.
+\end{proof}
+
+\begin{lemma}[Covering lemma]\label{lem:covering}
+  Let $P$ be a finite partially ordered set and let $a\ge0$, $b\ge1$. Suppose there are
+  subsets $F_1,\ldots,F_a$ and $G_1,\ldots,G_b$ of $P$ such that
+  \begin{enumerate}
+    \item for each $i$, the sets $L(p)$ with $p\in F_i$ are pairwise disjoint;
+    \item for each $j$, the sets $U(q)$ with $q\in G_j$ are pairwise disjoint;
+    \item every element of $P$ lies in some $L(p)$ with $p\in\bigcup_iF_i$ or in some
+      $U(q)$ with $q\in\bigcup_jG_j$.
+  \end{enumerate}
+  If $a+b\ge2$, then $P$ has a bounded $(a+b-1)$-splitting.
+\end{lemma}
+
+\begin{proof}
+  For $0\le i\le a$ and $0\le j\le b$ put
+  \[
+    A_i=\bigcup_{l\le i}\ \bigcup_{p\in F_l}L(p),\qquad
+    B_j=\bigcup_{l\le j}\ \bigcup_{q\in G_l}U(q),
+  \]
+  so that $A_i$ is decreasing, $B_j$ is increasing, and $P=A_a\cup B_b$ by~(3).
+  Consider the chain of $a+b-1$ decreasing sets
+  \[
+    A_1\subseteq\cdots\subseteq A_a\ \subseteq\ A_a\cup(P\setminus B_{b-1})\ \subseteq\
+    A_a\cup(P\setminus B_{b-2})\ \subseteq\cdots\subseteq\ A_a\cup(P\setminus B_1).
+  \]
+  It is nested because $B_1\subseteq\cdots\subseteq B_b$. Its layers are contained in
+  the following sets:
+  \begin{itemize}
+    \item $A_i\setminus A_{i-1}\subseteq\bigcup_{p\in F_i}L(p)$, for $1\le i\le a$;
+    \item $\bigl(A_a\cup(P\setminus B_{j-1})\bigr)\setminus\bigl(A_a\cup(P\setminus B_j)\bigr)
+      \subseteq B_j\setminus B_{j-1}\subseteq\bigcup_{q\in G_j}U(q)$, for $2\le j\le b-1$;
+    \item the layer $\bigl(A_a\cup(P\setminus B_{b-1})\bigr)\setminus A_a$, which
+      consists of elements in neither $A_a$ nor $B_{b-1}$. Since $P=A_a\cup B_b$, it is
+      contained in $B_b\setminus B_{b-1}\subseteq\bigcup_{q\in G_b}U(q)$;
+    \item the last layer $P\setminus\bigl(A_a\cup(P\setminus B_1)\bigr)\subseteq B_1
+      =\bigcup_{q\in G_1}U(q)$.
+  \end{itemize}
+  (When $a=0$ the chain starts at $P\setminus B_{b-1}$. When $b=1$ the last two items
+  are the same layer, $P\setminus A_a\subseteq\bigcup_{q\in G_1}U(q)$.) Thus every
+  layer is contained in $\bigcup_{p\in F}L(p)$ or $\bigcup_{q\in G}U(q)$ for a single
+  family $F=F_i$ or $G=G_j$. By Lemma~\ref{lem:disjoint-principal-incomparable} the sets
+  of that family are pairwise incomparable, so by
+  Corollary~\ref{cor:incomparable-sets-separate} each connected component of the layer
+  lies in a single $L(p)$, which is bounded above by $p$, or in a single $U(q)$, which
+  is bounded below by $q$.
+\end{proof}
+
+By symmetry, the lemma also holds with the roles of the $F_i$ and $G_j$ exchanged.
+Combining it with Theorem~\ref{thm:bounded-k-splitting}: if
+$X\setminus(D_\I\cup U_\I)$ can be covered by $a$ families of pairwise disjoint sets
+$L(p)$ and $b$ families of pairwise disjoint sets $U(q)$, then the conclusion of that
+theorem holds for every $(a+b+1)$-uncuttable collection $\I$.
+
+\begin{remark}
+  In the slab between $P_0$ and $P_1$ described above, a family of tetrahedra
+  $L(p)\cap\Delta$ must be pairwise disjoint, so the apex lattice must be slightly
+  coarser than in the tiling, where triangles touch at vertices. Two pieces sharing a
+  vertex lie in one connected component, which has no bound in $\Delta$. The
+  cross-section of $L(p)\cap\Delta$ at the plane $x+y+z=h$ is an equilateral triangle
+  whose side is proportional to $1-h$. Its projection along $(1,1,1)$ is homothetic
+  about the projection of $p$, so families covering the plane $x+y+z=\tfrac12$ cover
+  the whole lower half of $\Delta$. There the triangles have half their full side
+  length.
+
+  \emph{Finitely many families suffice.} Fix a lattice $\Lambda$ of apexes whose
+  pieces are pairwise disjoint, and let $T$ be the cross-section at
+  $x+y+z=\tfrac12$ of one piece. The shifted families with cross-sections
+  $T+v+\Lambda$, for $v$ in a finite set $V$, cover that plane as soon as the
+  translates $T+v$ cover a fundamental domain of $\Lambda$. Such a finite $V$ exists,
+  because $T$ has non-empty interior and the torus $\RR^2/\Lambda$ is compact. Doing
+  the same for up families, Lemma~\ref{lem:covering} gives a bounded $k$-splitting
+  with $k$ independent of the size and thickness of the slab.
+
+  \emph{A lower bound for this strategy.} The densest packing of translates of a
+  triangle has density $2/3$, and the cross-sections at $x+y+z=\tfrac12$ have half
+  the side length of the bases. So each family covers at most a proportion $1/6$ of
+  that plane, and at least $6$ down families are needed, and dually at least $6$ up
+  families. This is only a lower bound. We have not found an explicit covering, so the
+  number of families actually needed, and hence the value of $k$, is not known. In
+  dimension $d$ the same argument gives a lower bound of about $2^{d-1}$ families on
+  each side. This is the growth with dimension expected above, but it bounds only this
+  method of proof, not the true value of $n(d)$.
+\end{remark}
+
+
+
 
 \end{document}
 

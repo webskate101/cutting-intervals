@@ -550,3 +550,87 @@ subsets (`code/verify_counterexample.py`), independently of the search code.
   relations), the SAT results showing the zig-zag conclusion and `conj:three` still
   hold on these posets, and the 4-cut version via a bounded 2-splitting.
 Compiles cleanly (11 pages).
+
+### 2026-11-15: John's "Some Three-Dimensional Ideas" section
+
+**Request (comment at `main.tex:1025`):** do I understand the proposal, and can I
+develop it?
+
+**My reading.** In the slab `Δ` between `P_0: Σx = 0` and `P_1: Σx = 1`, each
+`p ∈ P_1` gives a "down tetrahedron" `T(p) = L(p) ∩ Δ`. It has apex `p`, base an
+equilateral triangle in `P_0`, and is bounded above by `p ∈ Δ`. A lattice of apexes
+gives one family of tetrahedra. Several shifted families cover the lower part of
+`Δ`, and families of "up tetrahedra" `U(q) ∩ Δ` (`q ∈ P_0`) cover the upper part.
+Each family is fine on its own, and finitely many families cover `Δ`. So the claim
+is that a *bounded number of cuts* handles the slab, with the number depending on
+the dimension. I agree with this, once it's phrased as a multi-cut splitting
+(below). A single bounded splitting can't come out of it, because overlapping
+families merge components. Consistent with that, discrete slabs have none:
+`code/slabs.py` finds no bounded splitting for `{5 ≤ Σx ≤ 7}` and `{6 ≤ Σx ≤ 8}` in
+`[4]^3`, or `{6 ≤ Σx ≤ 8}` in `[5]^3`.
+
+**Formalisation (proposed).**
+- *Bounded k-splitting* of a finite poset `P`: decreasing sets
+  `L_1 ⊆ ... ⊆ L_k` such that every component of every layer
+  `L_1, L_2 \ L_1, ..., P \ L_k` is bounded above or below in `P`.
+- *Theorem A_k* (same proof as `thm:bounded-splitting-three`): if `I` is
+  `(k+2)`-uncuttable and `X \ (D_I ∪ U_I)` has a bounded k-splitting, then some
+  member lies in `D_I` or `U_I`.
+- *Covering lemma.* Suppose `Δ` is covered by "down families" `F_1..F_a` and "up
+  families" `G_1..G_b`. Each `F_i` is a set of points `p ∈ Δ` whose sets
+  `L(p) ∩ Δ` are pairwise *disjoint*; each `G_j` is the same with `U(q) ∩ Δ`. Then
+  `Δ` has a bounded `(a+b−1)`-splitting.
+  Proof sketch:
+  - Disjoint sets of the form `L(p) ∩ Δ` are automatically incomparable. (If
+    `x ∈ L(p_1)∩Δ`, `y ∈ L(p_2)∩Δ` and `x ≤ y`, then `x ∈ L(p_2)∩Δ`.)
+  - Take the chain `L_i = ∪_{j≤i} ∪_{p∈F_j} L(p)` for `i ≤ a`, then
+    `L_a ∪ M_j` for `j = b−1, ..., 1`, where `M_j = X \ ∪_{l≤j} ∪_{q∈G_l} U(q)`.
+  - Each layer lies in the union of a single family. So each component of a layer
+    lies in one piece, which is bounded by its `p` or `q`.
+- Applied to John's picture, this proves "bounded number of cuts for slabs",
+  apart from the details below.
+
+**Points that need care.**
+1. *Touching at vertices is not allowed.* Two pieces sharing a vertex are joined
+   into one component, which is unbounded because `p_1 ∨ p_2 ∉ Δ`. The pieces in a
+   family must be disjoint, so the lattice spacing must be slightly larger than the
+   triangle size.
+2. *Depth.* A down piece's cross-section at height `h` is a triangle shrunk by the
+   factor `1−h`, homothetic about the projection of `p`. So if the families cover the
+   plane `Σx = h_0`, they cover all heights `≤ h_0`. Covering up to `h_0 = 1/2`
+   means covering by triangles of half size. The densest packing of translates
+   of a triangle has density `2/3`, and halving the side quarters this. So each
+   family covers at most `1/6` of the plane there, and at least 6 down families
+   are needed, and likewise 6 up families: about 11 cuts in all, not 5. The count could probably be reduced
+   with better shapes, but it is still a constant, independent of the slab's
+   extent and thickness (by scaling).
+3. *Dimension.* In `R^d` the same area count gives at least about `2^{d−1}`
+   families per side. So the cut count of *this method* grows exponentially with
+   `d`, which matches John's intuition. But it is an upper-bound method for
+   Theorem A_k. It is not evidence about `n(d)` itself. The exact data still has
+   good ⇒ 3-cuttable in every poset tested, including `Δ` and `Q`, which have no
+   bounded splitting.
+4. The continuum is infinite and our theorems need finite posets, so the
+   construction has to be discretised. That should be routine for slabs in `[n]^3`.
+
+**Typos:** `main.tex:1038` "`$P-$`" should be `$P_0$`; `:1046` "between `$P_1$` and
+`$P_1$`" should be `$P_r$` and `$P_1$`; "tesselation(s)/tesselating" at
+`:1037, 1040, 1041, 1047` should be "tessellation".
+
+**Follow-up (John):** added `\subsection{Formalisation}` and asked for ideas 1–3 in
+LaTeX. **Claude:** Done. It contains `def:bounded-k-splitting`,
+`thm:bounded-k-splitting` (Theorem A_k, with proof),
+`lem:disjoint-principal-incomparable`, `lem:covering` (a down families and b up
+families give a bounded `(a+b−1)`-splitting, with proof), and a remark applying it
+to the slab. With 6 families per side it gives a bounded 11-splitting, i.e. the
+theorem for 13-uncuttable collections; the remark notes that it does not touch
+pieces at vertices and that the `2^{d−1}` growth is about the method. Compiles
+cleanly.
+
+**Follow-up (John):** the density argument gives only a lower bound on the number of
+families, not that 6 suffice. **Claude:** Agreed; the remark wrongly treated 6 per
+side (a bounded 11-splitting, 13-uncuttable) as achievable. Rewrote it. It now
+proves only that *finitely many* families suffice (finitely many translates of the
+triangle cover a fundamental domain of the apex lattice, by compactness of the
+torus), states 6 per side as a lower bound for this strategy, and says the actual
+number is unknown.
